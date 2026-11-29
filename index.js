@@ -1,6 +1,6 @@
 import express from 'express'
 import bodyParser from 'body-parser'
-import dotenv from 'dotenv'
+import 'dotenv/config'
 import cors from 'cors'
 import swaggerUi from 'swagger-ui-express'
 import swaggerJSDoc from 'swagger-jsdoc'
@@ -24,20 +24,23 @@ const swaggerSpec = {
     },
     servers: [
       {
-        url: 'http://localhost:8080',
+        url: process.env.API_URL || 'http://localhost:8080',
       },
     ],
   },
   apis: [`${path.join(__dirname, './src/router/*.js')}`],
 }
 
-dotenv.config()
 
 const startApp = async () => {
   const app = express()
-  const port = process.env.PORT
+  const port = process.env.PORT || 8080
 
-  app.use(cors())
+  app.use(
+    cors({
+      origin: process.env.CORS_ORIGIN ? process.env.CORS_ORIGIN.split(',') : '*',
+    })
+  )
 
   app.use(bodyParser.json())
   app.use(

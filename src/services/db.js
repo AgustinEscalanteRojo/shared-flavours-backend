@@ -2,11 +2,9 @@ import mongoose from 'mongoose'
 
 export const connectToDb = async () => {
   console.log('Starting DB connection...')
-  await mongoose.connect('mongodb://localhost:27017/food', {
-    useNewUrlParser: true,
-    useUnifiedTopology: true,
-  })
-  console.log('Connected to DB food')
+  const mongoUri = process.env.MONGO_URI || 'mongodb://localhost:27017/food'
+  await mongoose.connect(mongoUri)
+  console.log('Connected to DB')
 }
 
 export default connectToDb

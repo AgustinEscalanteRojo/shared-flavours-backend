@@ -14,7 +14,12 @@ export const ensureAuthenticated = async (request, response, next) => {
       return response.status(401).send({ message: 'You are not authenticated' })
     }
 
-    const payload = jwt.decode(token, process.env.TOKEN_SECRET)
+    let payload
+    try {
+      payload = jwt.verify(token, process.env.TOKEN_SECRET)
+    } catch (e) {
+      return response.status(401).send({ message: 'Wrong token' })
+    }
 
     if (!payload || !payload.id) {
       return response.status(401).send({ message: 'Wrong token' })
