@@ -18,7 +18,7 @@ export const login = async ({ email, password }) => {
     throw new Error('User not found')
   }
 
-  const matchedPassword = bcrypt.compare(password, user.password)
+  const matchedPassword = await bcrypt.compare(password, user.password)
 
   if (!matchedPassword) {
     throw new Error('Invalid password')
